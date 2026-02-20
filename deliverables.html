@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Pitch Package | Crafted Marketing x Austin Georgas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #161616;
+            --bg-card: #1c1c1c;
+            --bg-card-hover: #222222;
+            --text-primary: #FAFAF5;
+            --text-secondary: #a8a8a0;
+            --text-muted: #6b6b65;
+            --accent: #E8A838;
+            --accent-hover: #F5B84D;
+            --accent-dim: rgba(232, 168, 56, 0.15);
+            --accent-glow: rgba(232, 168, 56, 0.08);
+            --border: rgba(250, 250, 245, 0.06);
+            --border-warm: rgba(232, 168, 56, 0.2);
+            --font-heading: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, sans-serif;
+            --max-wide: 1200px;
+            --max-narrow: 800px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 17px;
+            overflow-x: hidden;
+        }
+
+        /* Film Grain */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Mesh Gradient */
+        .mesh-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(232, 168, 56, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(232, 168, 56, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(232, 168, 56, 0.05) 0%, transparent 50%);
+            animation: meshDrift 25s ease-in-out infinite;
+        }
+
+        @keyframes meshDrift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-15px, 10px) scale(1.02); }
+            66% { transform: translate(10px, -15px) scale(0.98); }
+        }
+
+        #particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .wide { max-width: var(--max-wide); margin: 0 auto; padding: 0 32px; }
+        .narrow { max-width: var(--max-narrow); margin: 0 auto; padding: 0 32px; }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        h1 { font-size: clamp(38px, 5vw, 64px); }
+        h2 { font-size: clamp(28px, 3.5vw, 44px); }
+        h3 { font-size: clamp(20px, 2vw, 26px); }
+
+        p { color: var(--text-secondary); margin-bottom: 1.4em; }
+        p:last-child { margin-bottom: 0; }
+        strong { color: var(--text-primary); font-weight: 500; }
+
+        .eyebrow {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* ============================================
+           HERO
+           ============================================ */
+
+        .hero {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 32px 80px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 100%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(232, 168, 56, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero h1 { max-width: 800px; margin-bottom: 24px; }
+        .hero h1 em { font-style: italic; color: var(--accent); text-shadow: 0 0 60px rgba(232, 168, 56, 0.3); }
+
+        .hero-sub {
+            font-size: 19px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           STATS BAR
+           ============================================ */
+
+        .stats-bar {
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 2px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 24px 8px;
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: clamp(24px, 3vw, 40px);
+            color: var(--accent);
+            display: block;
+            margin-bottom: 4px;
+            text-shadow: 0 0 30px rgba(232, 168, 56, 0.2);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* ============================================
+           SECTIONS
+           ============================================ */
+
+        .section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section h2 { margin-bottom: 16px; }
+
+        .section-sub {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 600px;
+        }
+
+        /* ============================================
+           DELIVERABLE CARDS
+           ============================================ */
+
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .deliverable-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 28px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deliverable-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-warm);
+            transform: translateY(-3px);
+        }
+
+        .deliverable-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(232, 168, 56, 0.04), transparent);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+
+        .deliverable-card:hover::after { left: 100%; }
+
+        .card-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            background: var(--accent-dim);
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .deliverable-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .deliverable-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            font-size: 12px;
+            color: var(--text-muted);
+            padding: 4px 10px;
+            background: rgba(250, 250, 245, 0.03);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        /* Full-width card */
+        .deliverable-card.full {
+            grid-column: 1 / -1;
+        }
+
+        /* ============================================
+           LIVE PREVIEW SECTION
+           ============================================ */
+
+        .live-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .preview-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .preview-card:hover {
+            border-color: var(--border-warm);
+            transform: translateY(-3px);
+        }
+
+        .preview-img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #1a1a1a, #111);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .preview-info {
+            padding: 24px;
+        }
+
+        .preview-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .preview-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .preview-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        /* ============================================
+           PROCESS SECTION
+           ============================================ */
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 32px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .process-step:hover { border-color: var(--border-warm); }
+
+        .process-num {
+            font-family: var(--font-heading);
+            font-size: 36px;
+            color: var(--accent);
+            opacity: 0.4;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .process-step h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .process-step p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ============================================
+           CTA
+           ============================================ */
+
+        .cta-section {
+            padding: 120px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0; height: 60%;
+            background: radial-gradient(ellipse at 50% 100%, rgba(232, 168, 56, 0.04) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            max-width: 560px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            animation: ctaPulse 3s ease-in-out infinite;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(232, 168, 56, 0.3);
+            text-decoration: none;
+            animation: none;
+        }
+
+        @keyframes ctaPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(232, 168, 56, 0.15); }
+            50% { box-shadow: 0 0 40px rgba(232, 168, 56, 0.35); }
+        }
+
+        .cta-btn .arrow { transition: transform 0.3s ease; }
+        .cta-btn:hover .arrow { transform: translateX(4px); }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+
+        footer {
+            padding: 48px 32px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+
+        @media (max-width: 900px) {
+            .deliverables-grid { grid-template-columns: 1fr; }
+            .live-preview { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            body { font-size: 16px; }
+            .wide, .narrow { padding: 0 20px; }
+            .hero { padding: 100px 20px 60px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: 1fr; }
+            .deliverable-card { padding: 24px 20px; }
+            .cta-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HERO
+         ============================================ -->
+    <section class="hero">
+        <span class="eyebrow reveal">CRAFTED MARKETING x AUSTIN GEORGAS</span>
+        <h1 class="reveal reveal-delay-1">Your Complete<br><em>Launch System.</em></h1>
+        <p class="hero-sub reveal reveal-delay-2">Here's everything we built for the Brand Film Academy. 17 deliverables. Research to deployment. A full-stack pitch ready to launch.</p>
+    </section>
+
+    <!-- ============================================
+         STATS BAR
+         ============================================ -->
+    <section class="stats-bar">
+        <div class="wide">
+            <div class="stats-grid reveal">
+                <div class="stat">
+                    <span class="stat-number">17</span>
+                    <span class="stat-label">Deliverables</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Research Files</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">15</span>
+                    <span class="stat-label">Videos Transcribed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">87K</span>
+                    <span class="stat-label">Words Analyzed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">20</span>
+                    <span class="stat-label">Emails Written</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Day Launch Plan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PROCESS
+         ============================================ -->
+    <section class="section">
+        <div class="wide">
+            <span class="eyebrow reveal">HOW WE BUILT THIS</span>
+            <h2 class="reveal">From Research to Deployed Funnel</h2>
+            <p class="section-sub reveal">Four phases. Parallel execution. Every deliverable informed by the one before it.</p>
+
+            <div class="process-grid">
+                <div class="process-step reveal">
+                    <span class="process-num">01</span>
+                    <h3>Deep Research</h3>
+                    <p>15 YouTube videos transcribed. 3 Instagram accounts analyzed. 7 competitors mapped. Voice-of-customer from Reddit, Quora, and creator communities.</p>
+                </div>
+                <div class="process-step reveal reveal-delay-1">
+                    <span class="process-num">02</span>
+                    <h3>Strategy</h3>
+                    <p>Creative strategy synthesized from all research. Offer constructed with 19-framework analysis. Brand Film Method mechanism designed.</p>
+                </div>
+                <div class="process-step reveal reveal-delay-2">
+                    <span class="process-num">03</span>
+                    <h3>Copy</h3>
+                    <p>VSL script, landing page copy, 8-day IG story sequence, and 4 email flows. All voice-matched to Austin. All quality-verified.</p>
+                </div>
+                <div class="process-step reveal reveal-delay-3">
+                    <span class="process-num">04</span>
+                    <h3>Build + Deploy</h3>
+                    <p>Landing page and confirmation page built with Cinematic Editorial design. Deployed live to Vercel. Ready for launch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         RESEARCH DELIVERABLES
+         ============================================ -->
+    <section class="section">
+        <div class="wide">
+            <span class="eyebrow reveal">PHASE 1</span>
+            <h2 class="reveal">Research + Intelligence</h2>
+            <p class="section-sub reveal">10 research files. The foundation everything else was built on.</p>
+
+            <div class="deliverables-grid">
+                <div class="deliverable-card reveal">
+                    <span class="card-tag">Foundation</span>
+                    <h3>Client Profile</h3>
+                    <p>Full profile synthesized from all research. Brand voice DNA, proof stack, positioning, competitive landscape, and objection map.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">Brand Voice</span>
+                        <span class="meta-tag">Proof Stack</span>
+                        <span class="meta-tag">Positioning</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal reveal-delay-1">
+                    <span class="card-tag">Research</span>
+                    <h3>YouTube Presence Dossier</h3>
+                    <p>15 Whop videos transcribed and analyzed. 87,524 words of raw data. 33-phrase language bank. Full voice DNA extraction.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">554 lines</span>
+                        <span class="meta-tag">15 videos</span>
+                        <span class="meta-tag">87K words</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal">
+                    <span class="card-tag">Research</span>
+                    <h3>Instagram Profile Research</h3>
+                    <p>3 Instagram accounts analyzed. TikTok presence (866K followers). Cross-platform content strategy assessment. Info product opportunity analysis.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">504 lines</span>
+                        <span class="meta-tag">3 IG accounts</span>
+                        <span class="meta-tag">TikTok</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal reveal-delay-1">
+                    <span class="card-tag">Research</span>
+                    <h3>Market Dossier</h3>
+                    <p>Creator economy sizing ($254B+, 23% CAGR). Market sophistication level (Level 4). Viability assessment: 8/10. Price point recommendation.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">$254B+ market</span>
+                        <span class="meta-tag">Viability 8/10</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal">
+                    <span class="card-tag">Research</span>
+                    <h3>Avatar Research</h3>
+                    <p>4 customer segments profiled with deep psychographics. 15 pain phrases. 12 desired outcome phrases. Awareness level mapping.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">4 segments</span>
+                        <span class="meta-tag">Psychographics</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal reveal-delay-1">
+                    <span class="card-tag">Research</span>
+                    <h3>Competitor Analysis</h3>
+                    <p>7 competitors profiled in depth: Dan Koe, Chris Do, Justin Welsh, Iman Gadzhi, Roberto Blake, Colin & Samir, Sunny Lenarduzzi. Positioning map showing open "cinematic personal branding" quadrant.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">7 competitors</span>
+                        <span class="meta-tag">Positioning map</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal">
+                    <span class="card-tag">Research</span>
+                    <h3>Voice of Customer</h3>
+                    <p>18 pain points with verbatim quotes. 12 desired outcomes. 12 objections with reframe strategies. Sourced from Reddit, Quora, YouTube comments, course reviews.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">18 pain points</span>
+                        <span class="meta-tag">12 outcomes</span>
+                        <span class="meta-tag">12 objections</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal reveal-delay-1">
+                    <span class="card-tag">Research</span>
+                    <h3>Objection Map</h3>
+                    <p>12 objections fully mapped with reframe strategies and deployment instructions. Tells you exactly WHERE to address each objection across the VSL, landing page, emails, and stories.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">12 objections</span>
+                        <span class="meta-tag">Deployment cheat sheet</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal">
+                    <span class="card-tag">Research</span>
+                    <h3>Ad Intelligence</h3>
+                    <p>Competitor ad analysis across personal branding space. 5 creative gaps identified that Austin can exploit. Organic content strategy blueprint.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">5 creative gaps</span>
+                        <span class="meta-tag">Content strategy</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal reveal-delay-1">
+                    <span class="card-tag">Strategy</span>
+                    <h3>Creative Strategy</h3>
+                    <p>The Big Idea. The Unique Mechanism (Brand Film Method). Messaging hierarchy. 5 content pillars. Funnel architecture. 3-phase launch strategy. Positioning statement.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">Big Idea</span>
+                        <span class="meta-tag">Mechanism</span>
+                        <span class="meta-tag">Launch plan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         COPY DELIVERABLES
+         ============================================ -->
+    <section class="section">
+        <div class="wide">
+            <span class="eyebrow reveal">PHASE 2</span>
+            <h2 class="reveal">Copy + Content Assets</h2>
+            <p class="section-sub reveal">5 copy deliverables. All voice-matched. All quality-verified (zero AI giveaway language).</p>
+
+            <div class="deliverables-grid">
+                <div class="deliverable-card full reveal">
+                    <span class="card-tag">Offer</span>
+                    <h3>Offer Document: Brand Film Academy</h3>
+                    <p>Complete offer construction following 19 frameworks. 10-item value stack ($4,270 perceived value). 30-Day Content Transformation Guarantee with stipulations. USP that passes the "can a competitor say this?" test. Positioned against 5 alternatives. Upsell/downsell paths defined.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">19 frameworks</span>
+                        <span class="meta-tag">10-item stack</span>
+                        <span class="meta-tag">USP tested</span>
+                        <span class="meta-tag">Guarantee designed</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal">
+                    <span class="card-tag">VSL</span>
+                    <h3>VSL Script</h3>
+                    <p>13.5-minute video sales letter. Howitzer framework (9 sections). Pattern interrupt open with Whop credibility. Full proof stack. Objection handling. Voice-matched to Austin's casual, peer-to-peer style.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">~2,020 words</span>
+                        <span class="meta-tag">13.5 min</span>
+                        <span class="meta-tag">9 sections</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal reveal-delay-1">
+                    <span class="card-tag">Landing Page</span>
+                    <h3>Landing Page Copy</h3>
+                    <p>11 sections of direct response copy. Hero, Problem, Solution, 3 Pillars, About Austin, Proof, Who For/Not For, Value Stack, Guarantee, FAQ (8 questions), Final CTA.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">11 sections</span>
+                        <span class="meta-tag">8 FAQ</span>
+                        <span class="meta-tag">4 CTAs</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal">
+                    <span class="card-tag">Instagram</span>
+                    <h3>IG Story Launch Sequence</h3>
+                    <p>8-day Instagram story sequence. Day-by-day breakdown with specific story content, DM templates (auto-reply, launch day, follow-up, objection handlers), design notes, and metrics targets.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">8 days</span>
+                        <span class="meta-tag">DM templates</span>
+                        <span class="meta-tag">Story scripts</span>
+                    </div>
+                </div>
+
+                <div class="deliverable-card reveal reveal-delay-1">
+                    <span class="card-tag">Email</span>
+                    <h3>Email Flows</h3>
+                    <p>4 sequences, 20 emails total. Pre-launch nurture (5 emails triggered by "MOVIE" DM). Launch week (7 emails). Post-purchase welcome (5 emails). Cart abandonment (3 emails). Full automation triggers.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag">4 sequences</span>
+                        <span class="meta-tag">20 emails</span>
+                        <span class="meta-tag">Automation logic</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         LIVE PAGES
+         ============================================ -->
+    <section class="section">
+        <div class="wide">
+            <span class="eyebrow reveal">PHASE 3</span>
+            <h2 class="reveal">Live Funnel Pages</h2>
+            <p class="section-sub reveal">Built, designed, and deployed. Cinematic Editorial design system.</p>
+
+            <div class="live-preview">
+                <div class="preview-card reveal">
+                    <div class="preview-img">[Landing Page Preview]</div>
+                    <div class="preview-info">
+                        <h3>Landing Page</h3>
+                        <p>~1,500 lines of production HTML. Cinematic Editorial design: warm amber palette, Instrument Serif typography, film grain overlay, web3 particle effects, scroll-reveal animations.</p>
+                        <a href="index.html" class="preview-link">View live page <span>&rarr;</span></a>
+                    </div>
+                </div>
+
+                <div class="preview-card reveal reveal-delay-1">
+                    <div class="preview-img">[Confirmation Page Preview]</div>
+                    <div class="preview-info">
+                        <h3>Confirmation Page</h3>
+                        <p>Post-purchase onboarding. 90-day roadmap timeline. Community access. Quick-start tips. Matching Cinematic Editorial design.</p>
+                        <a href="confirmation.html" class="preview-link">View live page <span>&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         DESIGN SYSTEM
+         ============================================ -->
+    <section class="section">
+        <div class="narrow">
+            <span class="eyebrow reveal">DESIGN DIRECTION</span>
+            <h2 class="reveal">Cinematic Editorial</h2>
+            <p class="reveal">Austin makes movies. His page should feel like a film poster meets a magazine editorial. Not another dark web3 template. Not generic SaaS. Cinematic warmth.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px;">
+                <div class="deliverable-card reveal" style="text-align: center;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: #E8A838; margin: 0 auto 12px;"></div>
+                    <h3 style="font-size: 16px;">Warm Amber</h3>
+                    <p>#E8A838</p>
+                </div>
+                <div class="deliverable-card reveal reveal-delay-1" style="text-align: center;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: #0f0f0f; border: 1px solid rgba(250,250,245,0.15); margin: 0 auto 12px;"></div>
+                    <h3 style="font-size: 16px;">Charcoal</h3>
+                    <p>#0f0f0f</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px;" class="reveal">
+                <p><strong>Typography:</strong> Instrument Serif (headings) + DM Sans (body)</p>
+                <p><strong>Effects:</strong> Film grain overlay, mesh gradient animation, particle network, scroll-reveal, CTA glow pulse</p>
+                <p><strong>Layout:</strong> Editorial asymmetric, variable spacing (80-140px), full-bleed hero</p>
+                <p><strong>Cards:</strong> Solid dark with warm border on hover (not glassmorphic)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CTA
+         ============================================ -->
+    <section class="cta-section">
+        <div class="wide">
+            <h2 class="reveal">Ready to Launch.</h2>
+            <p class="reveal">17 deliverables. Research-backed strategy. Voice-matched copy. A live funnel. Everything Austin needs to turn his audience into customers.</p>
+            <a href="index.html" class="cta-btn reveal">VIEW THE LANDING PAGE <span class="arrow">&rarr;</span></a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <p>Built by Crafted Marketing &middot; kabrin@craftedmarketing.io</p>
+    </footer>
+
+    <!-- Background Layers -->
+    <div class="mesh-gradient"></div>
+    <canvas id="particles"></canvas>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Scroll Reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Particles
+            const canvas = document.getElementById('particles');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const COUNT = 30;
+            const CONNECT = 110;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            class P {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.25;
+                    this.vy = (Math.random() - 0.5) * 0.25;
+                    this.r = Math.random() * 1.5 + 0.5;
+                    this.o = Math.random() * 0.3 + 0.1;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(232,168,56,${this.o})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < COUNT; i++) particles.push(new P());
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const d = Math.sqrt(dx * dx + dy * dy);
+                        if (d < CONNECT) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(232,168,56,${(1 - d / CONNECT) * 0.07})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        });
+    </script>
+
+</body>
+</html>
