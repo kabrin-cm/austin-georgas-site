@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Film Academy | Austin Georgas</title>
+    <meta name="description" content="Stop making content. Start making movies. The cinematic system behind a company valued at $800 million.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CINEMATIC EDITORIAL DESIGN SYSTEM
+           Austin Georgas - Brand Film Academy
+
+           Design Direction: Film poster meets magazine editorial
+           NOT web3. NOT dark-tech. Cinematic warmth.
+           ============================================ */
+
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #161616;
+            --bg-card: #1c1c1c;
+            --bg-card-hover: #222222;
+            --text-primary: #FAFAF5;
+            --text-secondary: #a8a8a0;
+            --text-muted: #6b6b65;
+            --accent: #E8A838;
+            --accent-hover: #F5B84D;
+            --accent-dim: rgba(232, 168, 56, 0.15);
+            --accent-glow: rgba(232, 168, 56, 0.08);
+            --border: rgba(250, 250, 245, 0.06);
+            --border-warm: rgba(232, 168, 56, 0.2);
+            --font-heading: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, sans-serif;
+            --max-wide: 1200px;
+            --max-narrow: 800px;
+            --section-gap: 140px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 17px;
+            overflow-x: hidden;
+        }
+
+        /* Film Grain Overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Utility */
+        .wide { max-width: var(--max-wide); margin: 0 auto; padding: 0 32px; }
+        .narrow { max-width: var(--max-narrow); margin: 0 auto; padding: 0 32px; }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        h1 { font-size: clamp(42px, 6vw, 80px); }
+        h2 { font-size: clamp(32px, 4vw, 56px); }
+        h3 { font-size: clamp(22px, 2.5vw, 32px); }
+
+        p { color: var(--text-secondary); margin-bottom: 1.4em; }
+        p:last-child { margin-bottom: 0; }
+        strong { color: var(--text-primary); font-weight: 500; }
+
+        .eyebrow {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* CTA Button */
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(232, 168, 56, 0.3);
+        }
+
+        .cta-btn .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .cta-btn:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .cta-sub {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           SECTION: HERO
+           Full-bleed, film-poster energy
+           ============================================ */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 32px 80px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(232, 168, 56, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero .eyebrow { margin-bottom: 28px; }
+
+        .hero h1 {
+            max-width: 900px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 19px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 48px;
+            line-height: 1.6;
+        }
+
+        /* VSL Video Container */
+        .vsl-container {
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto 48px;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+        }
+
+        .vsl-container .aspect {
+            padding-top: 56.25%;
+            position: relative;
+        }
+
+        .vsl-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a, #111);
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 16px;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(232, 168, 56, 0.4);
+        }
+
+        .play-btn svg { margin-left: 4px; }
+
+        .vsl-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* ============================================
+           SECTION: THE PROBLEM
+           Editorial left-aligned text, generous white space
+           ============================================ */
+
+        .problem {
+            padding: var(--section-gap) 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .problem h2 {
+            margin-bottom: 48px;
+        }
+
+        .problem p {
+            font-size: 18px;
+        }
+
+        .problem .highlight {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 20px;
+            line-height: 1.5;
+            padding-left: 24px;
+            border-left: 2px solid var(--accent);
+            margin: 40px 0;
+        }
+
+        .transition-line {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-style: italic;
+            color: var(--accent);
+            margin-top: 48px;
+        }
+
+        /* ============================================
+           SECTION: THE SOLUTION (Mechanism Reveal)
+           ============================================ */
+
+        .solution {
+            padding: var(--section-gap) 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .solution h2 {
+            font-size: clamp(38px, 5vw, 64px);
+            margin-bottom: 20px;
+        }
+
+        .solution .sub {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 700px;
+        }
+
+        /* ============================================
+           SECTION: 3 PILLARS
+           Three-column editorial cards
+           ============================================ */
+
+        .pillars {
+            padding: 100px 0 var(--section-gap);
+        }
+
+        .pillars h2 {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .pillar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 32px;
+            transition: all 0.4s ease;
+        }
+
+        .pillar-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-warm);
+            transform: translateY(-4px);
+        }
+
+        .pillar-num {
+            font-family: var(--font-heading);
+            font-size: 48px;
+            color: var(--accent);
+            opacity: 0.4;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .pillar-card h3 {
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .pillar-card p {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .mid-cta {
+            text-align: center;
+            margin-top: 64px;
+        }
+
+        .mid-cta p {
+            margin-top: 16px;
+            font-size: 15px;
+        }
+
+        /* ============================================
+           SECTION: ABOUT AUSTIN
+           Asymmetric editorial layout
+           ============================================ */
+
+        .about {
+            padding: var(--section-gap) 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .about-image {
+            aspect-ratio: 3/4;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            position: relative;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.4);
+            pointer-events: none;
+        }
+
+        .about h2 { margin-bottom: 32px; }
+
+        .about p { font-size: 17px; }
+
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .credential-tag {
+            padding: 8px 16px;
+            background: var(--accent-dim);
+            border: 1px solid var(--border-warm);
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        /* ============================================
+           SECTION: THE PROOF (Metrics)
+           Big bold numbers, editorial data
+           ============================================ */
+
+        .proof {
+            padding: var(--section-gap) 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .proof h2 {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+            margin-bottom: 64px;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 40px 16px;
+            background: var(--bg-card);
+        }
+
+        .metric:first-child { border-radius: 12px 0 0 12px; }
+        .metric:last-child { border-radius: 0 12px 12px 0; }
+
+        .metric-number {
+            font-family: var(--font-heading);
+            font-size: clamp(28px, 3.5vw, 48px);
+            color: var(--accent);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .proof-text {
+            max-width: var(--max-narrow);
+            margin: 0 auto;
+        }
+
+        .proof-text p { font-size: 17px; }
+
+        .ai-callout {
+            margin-top: 48px;
+            padding: 32px;
+            background: var(--accent-glow);
+            border: 1px solid var(--border-warm);
+            border-radius: 12px;
+        }
+
+        .ai-callout strong {
+            color: var(--accent);
+            font-size: 18px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        /* ============================================
+           SECTION: WHO THIS IS FOR
+           Two-column split
+           ============================================ */
+
+        .who {
+            padding: var(--section-gap) 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .who h2 {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .who-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .who-col h3 {
+            margin-bottom: 32px;
+            font-size: 24px;
+        }
+
+        .who-col h3.for { color: var(--accent); }
+        .who-col h3.not { color: var(--text-muted); }
+
+        .who-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            align-items: flex-start;
+        }
+
+        .who-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            font-size: 13px;
+        }
+
+        .who-icon.yes { background: var(--accent-dim); color: var(--accent); }
+        .who-icon.no { background: rgba(120,120,110,0.15); color: var(--text-muted); }
+
+        .who-item p { margin: 0; font-size: 16px; }
+
+        /* ============================================
+           SECTION: THE OFFER (Value Stack)
+           ============================================ */
+
+        .offer {
+            padding: var(--section-gap) 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .offer h2 {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .offer .sub {
+            text-align: center;
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 64px;
+        }
+
+        .stack-item {
+            display: grid;
+            grid-template-columns: 48px 1fr auto;
+            gap: 20px;
+            align-items: start;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stack-item:first-child { border-top: 1px solid var(--border); }
+
+        .stack-num {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            color: var(--text-muted);
+        }
+
+        .stack-content h4 {
+            font-family: var(--font-body);
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .stack-content p {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .stack-value {
+            font-family: var(--font-body);
+            font-size: 16px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            white-space: nowrap;
+        }
+
+        .stack-item.bonus .stack-num { color: var(--accent); }
+
+        /* Price Reveal */
+        .price-reveal {
+            text-align: center;
+            margin-top: 80px;
+            padding: 64px 32px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border-warm);
+        }
+
+        .total-value {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .total-value span {
+            text-decoration: line-through;
+        }
+
+        .price-main {
+            font-family: var(--font-heading);
+            font-size: clamp(48px, 6vw, 72px);
+            color: var(--accent);
+            margin: 16px 0 8px;
+        }
+
+        .price-plan {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .roi-math {
+            max-width: 560px;
+            margin: 32px auto 0;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .roi-math p { color: var(--text-secondary); }
+
+        /* ============================================
+           SECTION: GUARANTEE
+           ============================================ */
+
+        .guarantee {
+            padding: var(--section-gap) 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .guarantee h2 { margin-bottom: 32px; }
+
+        .guarantee-body {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .guarantee-body p { font-size: 17px; text-align: left; }
+
+        .stipulations {
+            text-align: left;
+            margin-top: 40px;
+            padding: 32px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stipulations h4 {
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .stipulations ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .stipulations li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .stipulations li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* ============================================
+           SECTION: FAQ
+           Accordion style
+           ============================================ */
+
+        .faq {
+            padding: var(--section-gap) 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq h2 {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-item:first-child { border-top: 1px solid var(--border); }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 28px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-body);
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover { color: var(--accent); }
+
+        .faq-toggle {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            padding-bottom: 28px;
+        }
+
+        .faq-answer p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           SECTION: FINAL CTA
+           Cinematic closer
+           ============================================ */
+
+        .final-cta {
+            padding: var(--section-gap) 0 120px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            position: relative;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: radial-gradient(ellipse at 50% 100%, rgba(232, 168, 56, 0.04) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(40px, 5vw, 64px);
+            font-style: italic;
+            margin-bottom: 32px;
+        }
+
+        .final-body {
+            max-width: 640px;
+            margin: 0 auto 48px;
+        }
+
+        .final-body p {
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .final-contrast {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 700px;
+            margin: 48px auto;
+        }
+
+        .contrast-card {
+            padding: 32px;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .contrast-card.before {
+            background: rgba(120,120,110,0.08);
+            border: 1px solid rgba(120,120,110,0.15);
+        }
+
+        .contrast-card.after {
+            background: var(--accent-dim);
+            border: 1px solid var(--border-warm);
+        }
+
+        .contrast-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .contrast-card.before .contrast-label { color: var(--text-muted); }
+        .contrast-card.after .contrast-label { color: var(--accent); }
+
+        .contrast-card p {
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .contrast-card.after p { color: var(--text-primary); }
+
+        .friction-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .friction-list li {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .signature {
+            margin-top: 48px;
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 20px;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+
+        footer {
+            padding: 48px 32px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           Fade-up on scroll, cinematic pacing
+           ============================================ */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+
+        @media (max-width: 900px) {
+            :root { --section-gap: 100px; }
+
+            .pillar-grid { grid-template-columns: 1fr; gap: 16px; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-image { aspect-ratio: 16/9; max-height: 300px; }
+            .who-grid { grid-template-columns: 1fr; gap: 48px; }
+            .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+            .metric:first-child { border-radius: 12px 0 0 0; }
+            .metric:nth-child(3) { border-radius: 0 12px 0 0; }
+            .metric:last-child { border-radius: 0 0 12px 0; }
+            .metric:nth-child(4) { border-radius: 0 0 0 12px; }
+            .final-contrast { grid-template-columns: 1fr; }
+
+            .stack-item {
+                grid-template-columns: 32px 1fr;
+                gap: 12px;
+            }
+            .stack-value {
+                grid-column: 2;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 600px) {
+            :root { --section-gap: 80px; }
+            body { font-size: 16px; }
+
+            .wide, .narrow { padding: 0 20px; }
+            .hero { padding: 100px 20px 60px; }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .metric:first-child { border-radius: 12px 0 0 0; }
+            .metric:nth-child(2) { border-radius: 0 12px 0 0; }
+            .metric:nth-child(4) { border-radius: 0 0 12px 0; }
+            .metric:nth-child(5) {
+                grid-column: 1 / -1;
+                border-radius: 0 0 12px 12px;
+            }
+            .credentials { gap: 8px; }
+            .credential-tag { font-size: 12px; padding: 6px 12px; }
+            .cta-btn { width: 100%; justify-content: center; padding: 16px 32px; }
+            .price-reveal { padding: 48px 20px; }
+            .pillar-card { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HERO
+         ============================================ -->
+    <section class="hero">
+        <span class="eyebrow reveal">THE BRAND FILM ACADEMY</span>
+        <h1 class="reveal reveal-delay-1">Stop Making Content.<br>Start Making <em>Movies.</em></h1>
+        <p class="hero-sub reveal reveal-delay-2">The cinematic system behind a company valued at $800 million. Built for brand builders who are done blending in.</p>
+
+        <div class="vsl-container reveal reveal-delay-3">
+            <div class="aspect">
+                <div class="vsl-placeholder">
+                    <div class="play-btn">
+                        <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+                            <path d="M24 14L0 28V0L24 14Z" fill="#0f0f0f"/>
+                        </svg>
+                    </div>
+                    <span class="vsl-label">WATCH THE FULL BREAKDOWN (13 MIN)</span>
+                </div>
+            </div>
+        </div>
+
+        <a href="#offer" class="cta-btn reveal">JOIN BRAND FILM ACADEMY <span class="arrow">&rarr;</span> $697</a>
+        <span class="cta-sub reveal">30-Day Content Transformation Guarantee &middot; 3-payment plan available</span>
+    </section>
+
+    <!-- ============================================
+         THE PROBLEM
+         ============================================ -->
+    <section class="problem">
+        <div class="narrow">
+            <h2 class="reveal">Your Content Looks Like Everyone Else's. And You Know It.</h2>
+
+            <p class="reveal">You've been posting. You've been consistent. You did the thing every course told you to do.</p>
+
+            <p class="reveal">And your engagement looks the same as it did three months ago.</p>
+
+            <p class="reveal">Your Reels get 200 views. Your carousels get 14 likes. You put three hours into a video and your mom is the only person who shares it.</p>
+
+            <p class="reveal">Meanwhile, the creators you follow are making content that stops your thumb mid-scroll. Content that looks like it belongs in a theater, not a feed. And you're sitting there thinking: "What do they know that I don't?"</p>
+
+            <p class="reveal">Here's what nobody tells you.</p>
+
+            <p class="reveal">The problem is not your consistency. It's not the algorithm. It's not your niche.</p>
+
+            <p class="highlight reveal">The problem is your content looks the same as the 4.2 billion other people on social media. And in a world where AI can pump out a thousand generic posts before lunch, "the same" is invisible.</p>
+
+            <p class="reveal">You don't have a posting problem. You have a quality problem.</p>
+
+            <p class="reveal">And no amount of "just keep posting" fixes that.</p>
+
+            <p class="transition-line reveal">So what does fix it?</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         THE SOLUTION (Mechanism Reveal)
+         ============================================ -->
+    <section class="solution">
+        <div class="narrow">
+            <span class="eyebrow reveal">INTRODUCING</span>
+            <h2 class="reveal">The Brand Film Method</h2>
+            <p class="sub reveal">A system for making every piece of content look and feel like a movie. Built inside a company worth $800 million. Now it's yours.</p>
+
+            <p class="reveal">When I was running content for Whop, I had a problem most creators would love to have: I needed to produce content that could compete with the biggest brands on the internet. Content for a platform doing $142 million a year in revenue. Content that would get shared by people who have seen literally everything.</p>
+
+            <p class="reveal">So I couldn't just make "content."</p>
+
+            <p class="reveal">I had to make movies.</p>
+
+            <p class="reveal">Short ones. Long ones. 30-second ones. But every single piece had to feel cinematic. It had to stop the scroll. It had to make someone watch it twice.</p>
+
+            <p class="reveal">And I figured out a system for doing that. Not with expensive cameras. Not with a 10-person production crew. With an iPhone, natural light, and a framework I now call <strong>The Brand Film Method.</strong></p>
+
+            <p class="reveal">It has three parts.</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         THE 3 PILLARS
+         ============================================ -->
+    <section class="pillars">
+        <div class="wide">
+            <h2 class="reveal">Three Pillars. One System.<br>Content That Looks Like a Movie.</h2>
+
+            <div class="pillar-grid">
+                <div class="pillar-card reveal">
+                    <span class="pillar-num">01</span>
+                    <h3>Cinematic Framing</h3>
+                    <p>The difference between "another talking-head Reel" and "wait, that looks like a movie" comes down to 5 framing principles. You don't need a RED camera. You need to understand composition, natural light, and visual pacing. The iPhone in your pocket can produce footage that looks like it cost $10K to shoot.</p>
+                </div>
+                <div class="pillar-card reveal reveal-delay-1">
+                    <span class="pillar-num">02</span>
+                    <h3>Story Architecture</h3>
+                    <p>Every piece of content follows a narrative arc. My documentary formula (cold open, cinematic intro, deep story, emotional climax, payoff) scales down to 30-second Reels and 3-minute videos. When your content has story structure, people don't just watch. They feel something.</p>
+                </div>
+                <div class="pillar-card reveal reveal-delay-2">
+                    <span class="pillar-num">03</span>
+                    <h3>The Brand Film Loop</h3>
+                    <p>A production system for creating 5+ pieces of content from a single filming session. This is how I ran Whop's entire social presence while building my own brand at the same time. You'll spend 3-5 hours per week. You'll produce more content than people who spend 20.</p>
+                </div>
+            </div>
+
+            <div class="mid-cta reveal">
+                <a href="#offer" class="cta-btn">GET THE FULL SYSTEM <span class="arrow">&rarr;</span> $697</a>
+                <p>One system. Three pillars. Content that makes people stop scrolling.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT AUSTIN
+         ============================================ -->
+    <section class="about">
+        <div class="wide">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    [Austin photo placeholder]
+                </div>
+                <div>
+                    <h2 class="reveal">Hey. I'm Austin.</h2>
+
+                    <p class="reveal">I'm not going to stand here and tell you I'm some kind of guru. I'm not.</p>
+
+                    <p class="reveal">When I was 18, I was editing YouTube videos for $100 each and hiding my channel from my college friends because I was embarrassed.</p>
+
+                    <p class="reveal">When I was 23, I cold-messaged the CEO of Flighthouse on LinkedIn because I had nothing to lose. They gave me a shot. I helped run campaigns that hit 11 billion TikTok views in a single year. We broke songs for Doja Cat, Cardi B, and Internet Money.</p>
+
+                    <p class="reveal">Then Whop recruited me to build their content engine. I became Head of Social at a company now valued at $800 million with $142 million in annual revenue.</p>
+
+                    <p class="reveal">I'm not telling you this to impress you. I'm telling you because this system works at every scale. It works when you have a $50K production budget. And it works when you have an iPhone and a window.</p>
+
+                    <p class="reveal">I figured something out. And I think you should have it too.</p>
+
+                    <div class="credentials reveal">
+                        <span class="credential-tag">Head of Social at Whop ($800M)</span>
+                        <span class="credential-tag">Former Flighthouse (27M+ TikTok)</span>
+                        <span class="credential-tag">Business Insider Top 23</span>
+                        <span class="credential-tag">Doja Cat, Cardi B, Tinder, Sony</span>
+                        <span class="credential-tag">100K YouTube subs in 6 months</span>
+                        <span class="credential-tag">1M+ combined following</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         THE PROOF
+         ============================================ -->
+    <section class="proof">
+        <div class="wide">
+            <h2 class="reveal">The Numbers Behind The Method</h2>
+
+            <div class="metrics-grid reveal">
+                <div class="metric">
+                    <span class="metric-number">$800M</span>
+                    <span class="metric-label">Whop company valuation</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">$142M</span>
+                    <span class="metric-label">Annual revenue during Austin's tenure</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">11B</span>
+                    <span class="metric-label">TikTok campaign views at Flighthouse</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">100K</span>
+                    <span class="metric-label">YouTube subs from zero in 6 months</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">1M+</span>
+                    <span class="metric-label">Combined social following</span>
+                </div>
+            </div>
+
+            <div class="proof-text">
+                <p class="reveal">Most course creators show you screenshots of their Stripe dashboard. I'm not going to do that.</p>
+
+                <p class="reveal">Instead, I'm going to point you to a publicly traded platform valued at $800 million. I'm going to point you to the Flighthouse TikTok account with 27 million followers. I'm going to point you to Billboard-charting songs that broke through social campaigns I was part of.</p>
+
+                <p class="reveal">This is not theory. This is a system that was pressure-tested at a scale most people will never touch. And now it's been stripped down so you can use it with whatever you have right now.</p>
+
+                <div class="ai-callout reveal">
+                    <strong>One more thing.</strong>
+                    <p>52% of social media users are now concerned about AI-generated content from brands. Generic content is becoming free to produce and impossible to trust. The window for human, cinematic, high-quality brand content has never been wider. AI is not your competition. AI is your tailwind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         WHO THIS IS FOR
+         ============================================ -->
+    <section class="who">
+        <div class="wide">
+            <h2 class="reveal">Is This For You? (Honestly.)</h2>
+
+            <div class="who-grid">
+                <div class="who-col reveal">
+                    <h3 class="for">This is for you if...</h3>
+
+                    <div class="who-item">
+                        <span class="who-icon yes">&#10003;</span>
+                        <p><strong>You want your content to look premium</strong> but you don't have a production team or a Hollywood budget.</p>
+                    </div>
+                    <div class="who-item">
+                        <span class="who-icon yes">&#10003;</span>
+                        <p><strong>You're tired of posting and getting nothing back.</strong> You've been consistent. You've tried the templates. The needle hasn't moved.</p>
+                    </div>
+                    <div class="who-item">
+                        <span class="who-icon yes">&#10003;</span>
+                        <p><strong>You know personal branding is the play</strong> but you can't figure out how to make content that represents the quality of what you do.</p>
+                    </div>
+                    <div class="who-item">
+                        <span class="who-icon yes">&#10003;</span>
+                        <p><strong>You're a freelancer, entrepreneur, or creator</strong> who wants your brand to attract opportunities instead of you chasing them.</p>
+                    </div>
+                    <div class="who-item">
+                        <span class="who-icon yes">&#10003;</span>
+                        <p><strong>You're willing to create 3-5 pieces of content per week</strong> using a system instead of guessing.</p>
+                    </div>
+                </div>
+
+                <div class="who-col reveal reveal-delay-1">
+                    <h3 class="not">This is NOT for you if...</h3>
+
+                    <div class="who-item">
+                        <span class="who-icon no">&times;</span>
+                        <p><strong>You're looking for a "get followers quick" trick.</strong> This is a system. It takes 90 days. There are no shortcuts.</p>
+                    </div>
+                    <div class="who-item">
+                        <span class="who-icon no">&times;</span>
+                        <p><strong>You won't press record.</strong> No system helps if you're not willing to create. This requires making things.</p>
+                    </div>
+                    <div class="who-item">
+                        <span class="who-icon no">&times;</span>
+                        <p><strong>You want to learn narrative filmmaking or wedding videography.</strong> This is personal brand content. Different room.</p>
+                    </div>
+                    <div class="who-item">
+                        <span class="who-icon no">&times;</span>
+                        <p><strong>You already have a production team and a $50K content budget.</strong> You don't need this. Go make your movies.</p>
+                    </div>
+                    <div class="who-item">
+                        <span class="who-icon no">&times;</span>
+                        <p><strong>You want passive income by next Tuesday.</strong> Building a brand is a 90-day process at minimum.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         THE OFFER (Value Stack)
+         ============================================ -->
+    <section class="offer" id="offer">
+        <div class="wide">
+            <span class="eyebrow reveal">EVERYTHING YOU GET INSIDE</span>
+            <h2 class="reveal">The Brand Film Academy</h2>
+            <p class="sub reveal">The complete system for making personal brand content that looks and feels like a movie.</p>
+
+            <div class="narrow" style="padding:0;">
+                <div class="stack-item reveal">
+                    <span class="stack-num">01</span>
+                    <div class="stack-content">
+                        <h4>The Brand Film Method (Core Course)</h4>
+                        <p>6 modules, 30+ video lessons. The complete system from framing to filming to posting.</p>
+                    </div>
+                    <span class="stack-value">$997</span>
+                </div>
+                <div class="stack-item reveal">
+                    <span class="stack-num">02</span>
+                    <div class="stack-content">
+                        <h4>The 90-Day Brand Film Calendar</h4>
+                        <p>Pre-built content calendar with daily themes, content types, and narrative arcs.</p>
+                    </div>
+                    <span class="stack-value">$297</span>
+                </div>
+                <div class="stack-item reveal">
+                    <span class="stack-num">03</span>
+                    <div class="stack-content">
+                        <h4>Shot-for-Shot Breakdowns</h4>
+                        <p>10 of my best Whop videos dissected frame by frame. See exactly how cinematic content is built.</p>
+                    </div>
+                    <span class="stack-value">$497</span>
+                </div>
+                <div class="stack-item reveal">
+                    <span class="stack-num">04</span>
+                    <div class="stack-content">
+                        <h4>The Phone-Only Production Guide</h4>
+                        <p>Complete iPhone filming and editing workflow. Settings, apps, techniques. No gear required.</p>
+                    </div>
+                    <span class="stack-value">$197</span>
+                </div>
+                <div class="stack-item reveal">
+                    <span class="stack-num">05</span>
+                    <div class="stack-content">
+                        <h4>Cinematic Template Pack</h4>
+                        <p>Editing templates for CapCut, Premiere, and Final Cut. Color presets, text overlays, transitions.</p>
+                    </div>
+                    <span class="stack-value">$297</span>
+                </div>
+                <div class="stack-item reveal">
+                    <span class="stack-num">06</span>
+                    <div class="stack-content">
+                        <h4>The Story Bank</h4>
+                        <p>50 plug-and-play content hooks and story frameworks. Never stare at a blank screen again.</p>
+                    </div>
+                    <span class="stack-value">$197</span>
+                </div>
+                <div class="stack-item reveal">
+                    <span class="stack-num">07</span>
+                    <div class="stack-content">
+                        <h4>Brand Film Community</h4>
+                        <p>Private community of brand builders. Weekly content reviews. Real feedback from real people.</p>
+                    </div>
+                    <span class="stack-value">$497/yr</span>
+                </div>
+                <div class="stack-item reveal">
+                    <span class="stack-num">08</span>
+                    <div class="stack-content">
+                        <h4>Monthly Live Q&A with Austin</h4>
+                        <p>Bring your content, get direct feedback. Watch me break down what's working and what's not.</p>
+                    </div>
+                    <span class="stack-value">$997/yr</span>
+                </div>
+                <div class="stack-item bonus reveal">
+                    <span class="stack-num">09</span>
+                    <div class="stack-content">
+                        <h4>BONUS: The Introvert's Playbook</h4>
+                        <p>Build a cinematic personal brand with minimal face time. Voiceover, B-roll narratives, visual storytelling.</p>
+                    </div>
+                    <span class="stack-value">$197</span>
+                </div>
+                <div class="stack-item bonus reveal">
+                    <span class="stack-num">10</span>
+                    <div class="stack-content">
+                        <h4>BONUS: "Do It Regardless" Mindset Module</h4>
+                        <p>My journey: $100/video editor to Head of Social at an $800M company. The mental game of building a brand.</p>
+                    </div>
+                    <span class="stack-value">$97</span>
+                </div>
+            </div>
+
+            <div class="price-reveal reveal">
+                <p class="total-value">Total Value: <span>$4,270</span></p>
+                <div class="price-main">$697</div>
+                <p class="price-plan">Or 3 payments of $249</p>
+                <a href="#" class="cta-btn">JOIN BRAND FILM ACADEMY <span class="arrow">&rarr;</span></a>
+                <span class="cta-sub">30-Day Guarantee &middot; Instant access &middot; Cancel-proof skill</span>
+
+                <div class="roi-math">
+                    <p>If your personal brand helps you land <strong>one</strong> freelance client at $2,000, you've nearly 3x'd your investment. If your content attracts <strong>one</strong> brand deal at $1,000, the course has paid for itself. This is the cheapest way to own a skill that pays you back for years.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GUARANTEE
+         ============================================ -->
+    <section class="guarantee">
+        <div class="wide">
+            <span class="eyebrow reveal">ZERO RISK</span>
+            <h2 class="reveal">The 30-Day Content<br>Transformation Guarantee</h2>
+
+            <div class="guarantee-body">
+                <p class="reveal">Here's my promise.</p>
+
+                <p class="reveal">Follow The Brand Film Method for 30 days. Create content using the system. Show up to the community. Do the work.</p>
+
+                <p class="reveal">If your content quality doesn't measurably improve, and you can show me you put in the effort, I'll refund every penny. No hard feelings. No awkward emails. Just a refund.</p>
+
+                <p class="reveal">The only way it doesn't work is if you don't use it. And if you're not going to use it, I'd rather you keep your money.</p>
+
+                <div class="stipulations reveal">
+                    <h4>What "doing the work" means:</h4>
+                    <ul>
+                        <li>Complete Modules 1-3 within your first 14 days</li>
+                        <li>Create and post at least 12 pieces of content using the method</li>
+                        <li>Submit at least 2 pieces to the community for review</li>
+                        <li>Attend at least 1 live Q&A</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FAQ
+         ============================================ -->
+    <section class="faq">
+        <div class="narrow">
+            <h2 class="reveal">Questions You Probably Have</h2>
+
+            <div class="faq-item reveal">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    "How is this different from other personal branding courses?"
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Most courses teach you WHAT to do. Post consistently. Find a niche. Provide value. Great. You already know that. Brand Film Academy teaches you HOW to execute. Specifically, how to make your content look and feel cinematic using the system I built inside a company worth $800 million. Nobody else teaches personal branding through cinematic production. Not Dan Koe. Not Justin Welsh. Not Chris Do. They're great at what they do. This is a different thing entirely.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    "I don't have expensive camera equipment. Can I still do this?"
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes. The entire system is built around making extraordinary content with ordinary tools. Your iPhone, natural light, and a free editing app. Module 4 is literally called "The Phone-Only Production Guide." I'm not going to teach you something and then tell you it requires a $5,000 camera.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    "I'm an introvert. I hate being on camera."
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Cinematic personal branding is not about being a performer. It's about visual storytelling. Some of the best brand content has zero face time. Voiceover with B-roll. Text with cinematic footage. Visual narratives that let your work speak. There's an entire bonus module (The Introvert's Playbook) built for exactly this.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    "Will this work for my niche/industry?"
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>I've applied the same principles to the music industry (Flighthouse, Doja Cat campaigns), the tech/creator economy (Whop), and my own personal brand. The framework is not niche-specific. It's built on visual storytelling and content systems that work everywhere. Whether you're in real estate, fitness, SaaS, design, or coaching, the person whose content looks the most professional wins attention.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    "I don't have time. I work a full-time job."
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>I built my personal brand while running content for a company valued at $800 million. Full time. The Brand Film Loop (Pillar 3) is specifically designed for efficiency. Batch-film once, repurpose strategically, produce 5+ pieces from a single session. We're talking 3-5 hours per week.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    "Can't I just learn this on YouTube for free?"
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>You can find pieces of it. But how much is 6-12 months of trial and error worth? You can watch 500 videos from 50 different creators and try to stitch together a system. Or you can follow one cohesive framework built by someone who tested it at $142M ARR scale. The course isn't selling information. It's selling the organized, tested, proven system that eliminates guessing.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    "What if AI makes content creation irrelevant?"
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>AI makes generic content free. That's exactly why your human, cinematic brand content becomes more valuable. 52% of users are already concerned about AI-generated content from brands. When every feed is flooded with AI posts, the person whose content looks like a movie stands out by default. AI is not the threat. AI is the reason you need this now.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    "What if it doesn't work for me?"
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>That's what the 30-Day Content Transformation Guarantee is for. Follow the system, do the work, create 12+ pieces of content using the method. If your content quality doesn't improve, you get a full refund. I'm not asking you to trust me blindly. I'm asking you to try the system and let the results speak.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FINAL CTA
+         ============================================ -->
+    <section class="final-cta">
+        <div class="wide">
+            <h2 class="reveal">Let's Make a Movie.</h2>
+
+            <div class="final-body">
+                <p class="reveal">You've read this far, which tells me something. You know your content isn't where it should be. And you know that posting the same stuff everyone else posts is not going to get you where you want to go.</p>
+            </div>
+
+            <div class="final-contrast reveal">
+                <div class="contrast-card before">
+                    <span class="contrast-label">90 Days from Now (Without This)</span>
+                    <p>Still posting the same content. Still getting 200 views. Still wondering why creators with less talent are getting all the attention.</p>
+                </div>
+                <div class="contrast-card after">
+                    <span class="contrast-label">90 Days from Now (With This)</span>
+                    <p>Your content looks like a movie. Your DMs are full of "how did you make this?" Your brand is the one people remember.</p>
+                </div>
+            </div>
+
+            <a href="#offer" class="cta-btn reveal">JOIN BRAND FILM ACADEMY <span class="arrow">&rarr;</span> $697</a>
+
+            <ul class="friction-list reveal">
+                <li>30-Day Content Transformation Guarantee</li>
+                <li>&middot;</li>
+                <li>3-payment plan: $249/month</li>
+                <li>&middot;</li>
+                <li>Instant access to all modules</li>
+                <li>&middot;</li>
+                <li>Cancel-proof skill you own forever</li>
+            </ul>
+
+            <p class="signature reveal">"Do it regardless."<br>Austin</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <p>&copy; 2026 Brand Film Academy. All rights reserved.</p>
+    </footer>
+
+    <!-- ============================================
+         SCROLL REVEAL SCRIPT
+         ============================================ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>

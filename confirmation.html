@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're In | Brand Film Academy</title>
+    <meta name="description" content="Welcome to Brand Film Academy. Here's everything you need to get started.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CINEMATIC EDITORIAL DESIGN SYSTEM
+           Confirmation Page - Brand Film Academy
+           Matches index.html design language
+           ============================================ */
+
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #161616;
+            --bg-card: #1c1c1c;
+            --bg-card-hover: #222222;
+            --text-primary: #FAFAF5;
+            --text-secondary: #a8a8a0;
+            --text-muted: #6b6b65;
+            --accent: #E8A838;
+            --accent-hover: #F5B84D;
+            --accent-dim: rgba(232, 168, 56, 0.15);
+            --accent-glow: rgba(232, 168, 56, 0.08);
+            --border: rgba(250, 250, 245, 0.06);
+            --border-warm: rgba(232, 168, 56, 0.2);
+            --font-heading: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, sans-serif;
+            --max-wide: 1200px;
+            --max-narrow: 800px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 17px;
+            overflow-x: hidden;
+        }
+
+        /* Film Grain Overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Utility */
+        .wide { max-width: var(--max-wide); margin: 0 auto; padding: 0 32px; }
+        .narrow { max-width: var(--max-narrow); margin: 0 auto; padding: 0 32px; }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        h1 { font-size: clamp(42px, 6vw, 72px); }
+        h2 { font-size: clamp(28px, 3.5vw, 44px); }
+        h3 { font-size: clamp(20px, 2vw, 26px); }
+
+        p { color: var(--text-secondary); margin-bottom: 1.4em; }
+        p:last-child { margin-bottom: 0; }
+        strong { color: var(--text-primary); font-weight: 500; }
+
+        .eyebrow {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* ============================================
+           HERO - Welcome / Confirmation
+           ============================================ */
+
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 32px 80px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(232, 168, 56, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            max-width: 800px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 19px;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto 0;
+            line-height: 1.6;
+        }
+
+        /* Confirmation badge */
+        .confirm-badge {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--accent-dim);
+            border: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .confirm-badge svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        /* ============================================
+           SECTION: NEXT STEPS
+           ============================================ */
+
+        .next-steps {
+            padding: 100px 0 120px;
+            border-top: 1px solid var(--border);
+        }
+
+        .next-steps h2 {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .next-steps .sub {
+            text-align: center;
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 64px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 32px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .step-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-warm);
+            transform: translateY(-4px);
+        }
+
+        .step-num {
+            font-family: var(--font-heading);
+            font-size: 48px;
+            color: var(--accent);
+            opacity: 0.4;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .step-card h3 {
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .step-card p {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .step-label {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--accent-dim);
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        /* ============================================
+           SECTION: WHAT TO EXPECT
+           ============================================ */
+
+        .expect {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .expect h2 {
+            margin-bottom: 48px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 8px;
+            width: 1px;
+            background: var(--border-warm);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 48px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -40px;
+            top: 6px;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 2px solid var(--accent);
+        }
+
+        .timeline-item:first-child .timeline-dot {
+            background: var(--accent);
+        }
+
+        .timeline-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 8px;
+        }
+
+        .timeline-item p {
+            font-size: 16px;
+        }
+
+        /* ============================================
+           SECTION: COMMUNITY
+           ============================================ */
+
+        .community {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .community h2 { margin-bottom: 24px; }
+
+        .community-body {
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        .community-body p { font-size: 17px; }
+
+        .access-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .access-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(232, 168, 56, 0.3);
+        }
+
+        .access-btn .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .access-btn:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .access-sub {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           SECTION: QUICK TIPS
+           ============================================ */
+
+        .tips {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .tips h2 {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .tip-card {
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: border-color 0.3s ease;
+        }
+
+        .tip-card:hover {
+            border-color: var(--border-warm);
+        }
+
+        .tip-icon {
+            font-size: 24px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .tip-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .tip-card p {
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* ============================================
+           SECTION: CLOSING
+           ============================================ */
+
+        .closing {
+            padding: 100px 0 120px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            position: relative;
+        }
+
+        .closing::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: radial-gradient(ellipse at 50% 100%, rgba(232, 168, 56, 0.04) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .closing h2 {
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .closing-body {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .closing-body p {
+            font-size: 18px;
+        }
+
+        .signature {
+            margin-top: 48px;
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 20px;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           SUPPORT BAR
+           ============================================ */
+
+        .support-bar {
+            padding: 40px 32px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            background: var(--bg-secondary);
+        }
+
+        .support-bar p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .support-bar a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .support-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+
+        footer {
+            padding: 48px 32px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+
+        @media (max-width: 900px) {
+            .steps-grid { grid-template-columns: 1fr; gap: 16px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            body { font-size: 16px; }
+            .wide, .narrow { padding: 0 20px; }
+            .hero { padding: 100px 20px 60px; }
+            .steps-grid { gap: 12px; }
+            .step-card { padding: 32px 24px; }
+            .tip-card { padding: 24px; }
+            .access-btn { width: 100%; justify-content: center; padding: 16px 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HERO - Confirmation
+         ============================================ -->
+    <section class="hero">
+        <div class="confirm-badge reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <span class="eyebrow reveal reveal-delay-1">YOU'RE IN</span>
+        <h1 class="reveal reveal-delay-2">Welcome to<br>Brand Film <em>Academy.</em></h1>
+        <p class="hero-sub reveal reveal-delay-3">Your purchase is confirmed. Check your email for login details. In the meantime, here's exactly what happens next.</p>
+    </section>
+
+    <!-- ============================================
+         NEXT STEPS
+         ============================================ -->
+    <section class="next-steps">
+        <div class="wide">
+            <h2 class="reveal">Your First 48 Hours</h2>
+            <p class="sub reveal">Three things to do right now to get the most out of the Brand Film Method.</p>
+
+            <div class="steps-grid">
+                <div class="step-card reveal">
+                    <span class="step-label">Right Now</span>
+                    <span class="step-num">01</span>
+                    <h3>Check Your Email</h3>
+                    <p>You'll receive a welcome email within the next 5 minutes with your login link, course access, and community invite. Check your spam folder if you don't see it. The subject line is: "Welcome to Brand Film Academy. Let's make a movie."</p>
+                </div>
+                <div class="step-card reveal reveal-delay-1">
+                    <span class="step-label">Today</span>
+                    <span class="step-num">02</span>
+                    <h3>Join the Community</h3>
+                    <p>Introduce yourself in the Brand Film Community. Tell us what you're building and what your brand is about. This is where you'll get feedback on your content, connect with other brand builders, and stay accountable for the next 90 days.</p>
+                </div>
+                <div class="step-card reveal reveal-delay-2">
+                    <span class="step-label">This Week</span>
+                    <span class="step-num">03</span>
+                    <h3>Start Module 1</h3>
+                    <p>Module 1 covers the foundation: Cinematic Framing. By the end of it, you'll know the 5 cinematic shots that separate movie-quality content from everything else. Plan to spend about 90 minutes on your first session.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         WHAT TO EXPECT (Timeline)
+         ============================================ -->
+    <section class="expect">
+        <div class="narrow">
+            <h2 class="reveal">Your 90-Day Roadmap</h2>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-label">Week 1-2</span>
+                    <h3>Learn the Foundations</h3>
+                    <p>Complete Modules 1-3: Cinematic Framing, Story Architecture, and The Brand Film Loop. By the end of week 2, you'll have the complete system and you'll have created your first piece of cinematic content.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-label">Week 3-4</span>
+                    <h3>Build Your Rhythm</h3>
+                    <p>Start using The Brand Film Loop to batch-create content. Film your first Batch Film Day. Post 3-5 pieces per week using the 90-Day Calendar. Submit your best work to the community for feedback.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-label">Week 5-8</span>
+                    <h3>Refine and Iterate</h3>
+                    <p>By now you'll see which content styles resonate most with your audience. Use the Shot-for-Shot Breakdowns and Story Bank to keep your content fresh. Attend a live Q&A to get direct feedback from Austin.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-label">Week 9-12</span>
+                    <h3>Own the Skill</h3>
+                    <p>By day 90, you'll have created 40+ pieces of cinematic content. Your brand will look and feel completely different. The skill is yours forever. Nobody can take it from you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         COMMUNITY ACCESS
+         ============================================ -->
+    <section class="community">
+        <div class="wide">
+            <span class="eyebrow reveal">YOUR COMMUNITY IS WAITING</span>
+            <h2 class="reveal">Join the Brand Film Community</h2>
+
+            <div class="community-body">
+                <p class="reveal">This is not a course you take alone. The Brand Film Community is where you'll share your work, get real feedback from people who understand what you're building, and stay accountable through the 90-day process. Your invite link is in your welcome email.</p>
+            </div>
+
+            <a href="#" class="access-btn reveal">ACCESS YOUR COURSE <span class="arrow">&rarr;</span></a>
+            <span class="access-sub reveal">Login link is also in your welcome email</span>
+        </div>
+    </section>
+
+    <!-- ============================================
+         QUICK TIPS
+         ============================================ -->
+    <section class="tips">
+        <div class="wide">
+            <h2 class="reveal">Set Yourself Up to Win</h2>
+
+            <div class="tips-grid">
+                <div class="tip-card reveal">
+                    <span class="tip-icon">&#127909;</span>
+                    <h3>Clean Your Camera Lens</h3>
+                    <p>Seriously. The number one reason phone footage looks bad is a smudged lens. Wipe it before every shoot. Your first cinematic upgrade costs zero dollars.</p>
+                </div>
+                <div class="tip-card reveal reveal-delay-1">
+                    <span class="tip-icon">&#128197;</span>
+                    <h3>Block 90 Minutes This Week</h3>
+                    <p>Put it on your calendar right now. That's all you need for Module 1. Treat it like a meeting you can't cancel.</p>
+                </div>
+                <div class="tip-card reveal">
+                    <span class="tip-icon">&#128241;</span>
+                    <h3>Download CapCut</h3>
+                    <p>Free. Powerful. Works on your phone. The Cinematic Template Pack includes CapCut presets you can import and use immediately. Get it before you start Module 1.</p>
+                </div>
+                <div class="tip-card reveal reveal-delay-1">
+                    <span class="tip-icon">&#128172;</span>
+                    <h3>Tell One Person</h3>
+                    <p>Tell a friend, a partner, someone. "I'm building my personal brand." Saying it out loud makes it real. Accountability changes everything.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CLOSING
+         ============================================ -->
+    <section class="closing">
+        <div class="wide">
+            <h2 class="reveal">The Movie Starts Now.</h2>
+
+            <div class="closing-body">
+                <p class="reveal">You just did what most people talk about and never do. You made a decision. You invested in yourself. You chose to build something real instead of scrolling past another year.</p>
+
+                <p class="reveal">I'm going to give you everything I've got. The system that built a content engine for an $800 million company, broken down so you can use it with your phone and your story.</p>
+
+                <p class="reveal">90 days from now, your content is going to look and feel like a completely different person made it. And you're going to know it was you the whole time.</p>
+            </div>
+
+            <p class="signature reveal">"Do it regardless."<br>Austin</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SUPPORT BAR
+         ============================================ -->
+    <div class="support-bar">
+        <p>Need help? Email <a href="mailto:support@brandfilmacademy.com">support@brandfilmacademy.com</a> and we'll get back to you within 24 hours.</p>
+    </div>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <p>&copy; 2026 Brand Film Academy. All rights reserved.</p>
+    </footer>
+
+    <!-- ============================================
+         SCROLL REVEAL SCRIPT
+         ============================================ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
